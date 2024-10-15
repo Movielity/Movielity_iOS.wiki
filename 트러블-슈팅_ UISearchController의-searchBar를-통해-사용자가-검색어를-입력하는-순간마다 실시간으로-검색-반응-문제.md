@@ -38,3 +38,40 @@ extension SearchViewController: UISearchResultsUpdating {
 }
 
 ```
+
+SearchViewController가 UISearchResultsUpdating 프로토콜을 통해 검색어 업데이트를 감지하고, 입력된 검색어를 Observable로 변환해 ViewModel로 전달해요. API 호출 후 검색 결과를 SearchResultsViewController에 바인딩하고, 결과가 업데이트될 때마다 CollectionView를 갱신하게 했습니다.
+
+```
+import Foundation
+
+import RxSwift
+import RxCocoa
+
+class TrendingViewModel: ViewModelType {
+    
+    struct Input {
+        let fetchMoviesTrigger: Observable<Void>
+    }
+    
+    struct Output {
+        let trendingMovies: Driver<[TrendingMovieResponse]>
+    }
+    
+    private let disposeBag = DisposeBag()
+    
+    func transform(input: Input) -> Output {
+        let trendingMovies = input.fetchMoviesTrigger
+            .flatMapLatest { _ -> Observable<[TrendingMovieResponse]> in
+                TrendingNetworkManager.shared.trendingMovies()
+                    .map { $0.results }
+                    .catchAndReturn([])
+            }
+            .asDriver(onErrorJustReturn: [])
+        
+        return Output(trendingMovies: trendingMovies)
+    }
+}
+
+
+```
+
