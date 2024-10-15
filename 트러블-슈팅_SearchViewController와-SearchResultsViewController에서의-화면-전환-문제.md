@@ -4,8 +4,7 @@
 하나의 검색어가 입력되면 **API 호출을 통해 실시간으로 결과를 갱신**해야 하는데, 이를 **RxSwift**로 깔끔하게 처리하면서도 **불필요한 호출을 제어**하는 게 중요한 지점이라는 생각이 들었고,또 검색어가 없을 때는 **SearchViewController로 자연스럽게 돌아와야** 하는데, 화면 전환 시점과 데이터 처리 흐름에서 꼬이지 않도록 구현하고자 했습니다.
 
 ## 해결 방안
-해당 문제는 UISearchResultsUpdating를 사용하여 검색했을 때, SearchViewController에서 SearchResultsViewController으로 화면이 overlay형식으로 자연스럽게 전환되게 구현하였습니다.
-
+이 문제는 UISearchResultsUpdating 프로토콜을 활용하여 매끄러운 오버레이 전환을 구현하였습니다. 사용자가 검색바에 입력을 시작하면 해당 프로토콜이 즉시 트리거되며, searchResultsController가 기존 화면 위에 부드럽게 오버레이로 전환됩니다. 이를 통해 검색 결과를 실시간으로 반영하면서 자연스러운 화면 전환을 제공하였습니다.
 
 ``` swift
 // 검색 결과 업데이트
