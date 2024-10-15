@@ -34,7 +34,7 @@ extension SearchViewController: UISearchResultsUpdating {
 
 ```
 
-### 입력된 검색어를 Observable로 변환해 ViewModel로 전달한 후, API 호출 후 검색 결과를 SearchResultsViewController에 바인딩하고, 결과가 업데이트될 때마다 CollectionView를 갱신하게 했습니다.
+### **입력된 검색어를 Observable로 변환해 ViewModel로 전달한 후, API 호출 후 검색 결과를 SearchResultsViewController에 바인딩하고, 결과가 업데이트될 때마다 CollectionView를 갱신**
 
 ```
 import Foundation
@@ -69,4 +69,7 @@ class TrendingViewModel: ViewModelType {
 
 
 ```
+검색어 입력 후 API 호출이 성공하면, **결과를 SearchResultsViewController에 빠르게 보여주는 방법**을 고안할 결과, 이 부분에서 **RxSwift의 Driver**를 사용했는데, **Driver는 UI 관련 업데이트를 Main Thread에서 자동으로 처리**해주기 때문에 **데이터 바인딩이 안정적**이라는 판단이 들어 Driver를 사용했습니다.
+
+그 결과, API 호출이 완료되면, 결과를 **`Driver`로 SearchResultsViewController에 바인딩**하고, **CollectionView가 검색 결과에 따라 즉시 갱신**되도록 했습니다. 사용자가 볼 때는 검색 결과가 **끊기지 않고 매끄럽게 표시**되도로 하여 사용자 친화적인 ux가 되도록 했습니다.
 
